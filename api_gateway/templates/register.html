@@ -1,33 +1,73 @@
 {% extends "base.html" %}
 {% block title %}Đăng ký - BookStore{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
 {% block extra_css %}
-body{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem 0}
-.reg-box{background:#fff;border-radius:1rem;box-shadow:0 20px 60px rgba(0,0,0,.2);padding:2.5rem;width:100%;max-width:480px}
-.reg-box .brand{text-align:center;margin-bottom:1.5rem}
-.reg-box .brand h3{font-weight:800;color:var(--gray-800)}
-.reg-box .brand i{font-size:2.5rem;color:#6366f1}
+body{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1rem}
+.reg-container{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:2rem 0}
+.reg-box{background:#fff;border-radius:1.5rem;box-shadow:0 20px 80px rgba(0,0,0,.3);padding:3rem;width:100%;max-width:480px;animation:slideUp .5s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.reg-box .brand{text-align:center;margin-bottom:2rem}
+.reg-box .brand i{font-size:3.5rem;color:linear-gradient(135deg,#667eea 0%,#764ba2 100%);background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.5rem;display:block}
+.reg-box .brand h3{font-weight:800;color:var(--gray-900);font-size:2rem;margin-bottom:.25rem}
+.reg-box .brand p{color:var(--gray-600);font-size:.95rem}
+.form-control,.form-select{border:1.5px solid var(--gray-300);height:44px;font-size:.95rem}
+.form-label{font-weight:600;font-size:.85rem}
+.btn-reg{height:44px;font-weight:600;font-size:.95rem;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);border:none;width:100%}
+.btn-reg:hover{background:linear-gradient(135deg,#764ba2 0%,#667eea 100%);transform:translateY(-2px);box-shadow:0 10px 30px rgba(102,126,234,.3)}
+.reg-footer{text-align:center;margin-top:1.5rem}
+.reg-footer a{color:#667eea;font-weight:600}
+.reg-footer a:hover{color:#764ba2;text-decoration:underline}
+.alert{border-radius:1rem;padding:1rem}
 {% endblock %}
 {% block body_content %}
-<div class="reg-box">
-    <div class="brand">
-        <i class="bi bi-book-half"></i>
-        <h3>Tạo tài khoản</h3>
-        <p class="text-muted" style="font-size:.9rem">Đăng ký để bắt đầu mua sắm</p>
-    </div>
-    <div id="reg-error" class="alert alert-danger py-2" style="display:none;font-size:.85rem"></div>
-    <form onsubmit="doRegister(event)">
-        <div class="row g-3 mb-3">
-            <div class="col-md-6"><label class="form-label">Tên đăng nhập *</label><input type="text" class="form-control" id="r-user" required></div>
-            <div class="col-md-6"><label class="form-label">Email *</label><input type="email" class="form-control" id="r-email" required></div>
-            <div class="col-md-6"><label class="form-label">Mật khẩu *</label><input type="password" class="form-control" id="r-pass" required minlength="6"></div>
-            <div class="col-md-6"><label class="form-label">Họ và tên *</label><input type="text" class="form-control" id="r-name" required></div>
-            <div class="col-md-6"><label class="form-label">Số điện thoại</label><input type="text" class="form-control" id="r-phone"></div>
-            <div class="col-md-6"><label class="form-label">Giới tính</label><select class="form-select" id="r-gender"><option value="">--</option><option value="male">Nam</option><option value="female">Nữ</option><option value="other">Khác</option></select></div>
+<div class="reg-container">
+    <div class="reg-box fade-in">
+        <div class="brand">
+            <i class="bi bi-book-half"></i>
+            <h3>Tạo tài khoản</h3>
+            <p>Đăng ký để bắt đầu mua sắm</p>
         </div>
-        <button type="submit" class="btn btn-primary w-100 py-2 mb-3" id="btn-reg">Đăng ký</button>
-    </form>
-    <div class="text-center" style="font-size:.88rem">
-        Đã có tài khoản? <a href="/login/" style="color:#6366f1;font-weight:600">Đăng nhập</a>
+        <div id="reg-error" class="alert alert-danger d-none" role="alert" style="font-size:.9rem"></div>
+        <form onsubmit="doRegister(event)">
+            <div class="row g-3 mb-3">
+                <div class="col-12">
+                    <label class="form-label">Tên đăng nhập *</label>
+                    <input type="text" class="form-control" id="r-user" required>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Email *</label>
+                    <input type="email" class="form-control" id="r-email" required>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Mật khẩu *</label>
+                    <input type="password" class="form-control" id="r-pass" required minlength="6">
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Họ và tên *</label>
+                    <input type="text" class="form-control" id="r-name" required>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Số điện thoại</label>
+                    <input type="text" class="form-control" id="r-phone" placeholder="(Tùy chọn)">
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Giới tính</label>
+                    <select class="form-select" id="r-gender">
+                        <option value="">-- Chọn giới tính --</option>
+                        <option value="male">👨 Nam</option>
+                        <option value="female">👩 Nữ</option>
+                        <option value="other">👤 Khác</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-reg mb-3" id="btn-reg">
+                <i class="bi bi-person-plus me-2"></i>Đăng ký
+            </button>
+        </form>
+        <div class="reg-footer">
+            Đã có tài khoản? <a href="/login/">Đăng nhập</a>
+        </div>
     </div>
 </div>
 {% endblock %}
@@ -36,9 +76,10 @@ body{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh
 async function doRegister(e){
     e.preventDefault();
     const errEl=document.getElementById('reg-error');
-    errEl.style.display='none';
+    errEl.classList.add('d-none');
     const btn=document.getElementById('btn-reg');
-    btn.disabled=true;btn.textContent='Đang tạo tài khoản...';
+    btn.disabled=true;
+    btn.innerHTML='<span class="spinner-border spinner-border-sm me-2"></span>Đang tạo tài khoản...';
 
     const body={
         username:document.getElementById('r-user').value.trim(),
@@ -62,7 +103,8 @@ async function doRegister(e){
         }catch(e){
             setUser(data,'customer');
         }
-        window.location.href='/customer/';
+        showToast('Đăng ký thành công!','success');
+        setTimeout(()=>window.location.href='/customer/',1000);
     }catch(err){
         const msgs=err.data;
         if(typeof msgs==='object'){
@@ -70,9 +112,10 @@ async function doRegister(e){
         }else{
             errEl.textContent=msgs||'Đăng ký thất bại';
         }
-        errEl.style.display='';
+        errEl.classList.remove('d-none');
     }finally{
-        btn.disabled=false;btn.textContent='Đăng ký';
+        btn.disabled=false;
+        btn.innerHTML='<i class="bi bi-person-plus me-2"></i>Đăng ký';
     }
 }
 </script>
